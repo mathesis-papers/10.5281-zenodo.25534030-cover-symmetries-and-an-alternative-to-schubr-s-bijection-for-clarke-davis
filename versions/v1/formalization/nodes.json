@@ -1,0 +1,189 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:clarke-davis-higashitani-2026-remark-44:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "0bb033f2fd238b2fc4d70d22a7274de175dda689",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0bb033f2fd238b2fc4d70d22a7274de175dda689/D5/S3/Combinatorics/Poset/PreorderPolytope/VertexPosetBijection.lean"
+      },
+      "lineage": "collected:clarke-davis-higashitani-2026-remark-44:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "clarke-davis-higashitani-2026-remark-44",
+      "scope": "in_scope",
+      "statement": "For every integer \\(n\\ge0\\), the vertices of the polytope of nonnegative\nreal weights on the product of chains of sizes \\(n\\) and \\(2\\), with\nweight at most cardinality on every lower ideal, correspond bijectively\nto isomorphism classes of finite ranked posets with a least element,\nexactly two elements at each rank \\(1,\\ldots,n+1\\) and none higher.\nRank measures saturated chain length from the least element.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Cover symmetries and an alternative to Schubr's bijection for Clarke, Davis and Higashitani's preorder polytope question",
+      "toolchain": null,
+      "version": 1,
+      "work": "clarke-davis-higashitani-2026-remark-44"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:clarke-davis-higashitani-2026-remark-44:1:s2",
+      "kind": "paper",
+      "label": "Lemma",
+      "lean_source": {
+        "revision": "0bb033f2fd238b2fc4d70d22a7274de175dda689",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0bb033f2fd238b2fc4d70d22a7274de175dda689/D5/S3/Combinatorics/Poset/PreorderPolytope/VertexPosetBijection.lean"
+      },
+      "lineage": "collected:clarke-davis-higashitani-2026-remark-44:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "clarke-davis-higashitani-2026-remark-44",
+      "scope": "in_scope",
+      "statement": "For a finite poset with nonnegative weights bounded in sum by cardinality\non every ideal, the vertices are exactly the vectors obtained by successive\nprincipal ideal additions from the empty set, placing each gain in size\nat its generator and zero elsewhere.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Cover symmetries and an alternative to Schubr's bijection for Clarke, Davis and Higashitani's preorder polytope question",
+      "toolchain": null,
+      "version": 1,
+      "work": "clarke-davis-higashitani-2026-remark-44"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:clarke-davis-higashitani-2026-remark-44:1:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "0bb033f2fd238b2fc4d70d22a7274de175dda689",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0bb033f2fd238b2fc4d70d22a7274de175dda689/D5/S3/Combinatorics/Poset/PreorderPolytope/VertexPosetBijection.lean"
+      },
+      "lineage": "collected:clarke-davis-higashitani-2026-remark-44:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "clarke-davis-higashitani-2026-remark-44",
+      "scope": "in_scope",
+      "statement": "Let \\(V_n\\) be the vertices of the polytope of nonnegative real weights\non the product of chains of sizes \\(n\\) and \\(2\\) whose sum on each lower\nideal is at most its size. For \\(x\\in V_n\\), count in \\(d(x)\\) each\ncolumn \\(j\\) with \\(x_{(j,2)}>j-b\\), where \\(b\\) is the last column\nbefore \\(j\\) with positive second-row weight, or zero if absent.\nFor indeterminates \\(t,z\\),\n\\[\n \\sum_{n\\ge0}t^n\\sum_{x\\in V_n}z^{d(x)}\n   =\\frac{1-2t}{1-(5+z)t+(4+2z)t^2}.\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Cover symmetries and an alternative to Schubr's bijection for Clarke, Davis and Higashitani's preorder polytope question",
+      "toolchain": null,
+      "version": 1,
+      "work": "clarke-davis-higashitani-2026-remark-44"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:clarke-davis-higashitani-2026-remark-44:1:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "0bb033f2fd238b2fc4d70d22a7274de175dda689",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0bb033f2fd238b2fc4d70d22a7274de175dda689/D5/S3/Combinatorics/Poset/PreorderPolytope/VertexPosetBijection.lean"
+      },
+      "lineage": "collected:clarke-davis-higashitani-2026-remark-44:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "clarke-davis-higashitani-2026-remark-44",
+      "scope": "in_scope",
+      "statement": "For \\(n\\ge0\\) let \\(P\\) range up to isomorphism over finite ranked posets\nwith a least element of rank zero and two elements at each positive rank\nthrough \\(n+1\\), with no higher ranks. Covers raise rank by one.\nLet \\(c(P)\\) count pairs of consecutive positive ranks with all four\npossible covers and let \\(r(P)=\\log_2|\\operatorname{Aut}(P)|\\).\nFor indeterminates \\(t,y,z\\),\n\\[\n \\sum_{n\\ge0}t^n\\sum_P y^{r(P)}z^{c(P)}\n =\\frac{y+(1-3y)t}{1-(5+yz)t+(4-z+3yz)t^2}.\n\\]\nIn particular, the series counting such posets with trivial automorphism\ngroup is \\(t/(1-5t+3t^2)\\).",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Cover symmetries and an alternative to Schubr's bijection for Clarke, Davis and Higashitani's preorder polytope question",
+      "toolchain": null,
+      "version": 1,
+      "work": "clarke-davis-higashitani-2026-remark-44"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:clarke-davis-higashitani-2026-remark-44:1:s5",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "0bb033f2fd238b2fc4d70d22a7274de175dda689",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/0bb033f2fd238b2fc4d70d22a7274de175dda689/D5/S3/Combinatorics/Poset/PreorderPolytope/VertexPosetBijection.lean"
+      },
+      "lineage": "collected:clarke-davis-higashitani-2026-remark-44:s5",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "clarke-davis-higashitani-2026-remark-44",
+      "scope": "in_scope",
+      "statement": "For \\(n\\ge0\\), the number \\(a_n\\) of isomorphism classes of finite\nranked posets with a least element and exactly two elements per positive\nrank from \\(1\\) to \\(n+1\\), with no higher ranks, satisfies\n\\[\n a_n=\\sum_{j=0}^{\\lfloor(n+1)/2\\rfloor}3^{n-j}\\binom{n+1}{2j}\n =\\sum_{j=0}^n\\binom nj b_j\n =\\sum_{k=0}^n T(n,k)2^k,\n\\]\nwhere \\(b_0=1,\\ b_1=3,\\ b_{j+2}=4b_{j+1}-b_j\\) for \\(j\\ge0\\)\nand \\(T(n,k)=\\sum_{i=0}^{n-k}\\binom{n+i}{k}\\binom{n-k}{i}\\).",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Cover symmetries and an alternative to Schubr's bijection for Clarke, Davis and Higashitani's preorder polytope question",
+      "toolchain": null,
+      "version": 1,
+      "work": "clarke-davis-higashitani-2026-remark-44"
+    }
+  ]
+}

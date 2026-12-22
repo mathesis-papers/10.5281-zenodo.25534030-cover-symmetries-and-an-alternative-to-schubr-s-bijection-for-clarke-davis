@@ -1,21 +1,30 @@
-# Mathesis paper template
+# Cover symmetries and an alternative to Schubr's bijection for Clarke, Davis and Higashitani's preorder polytope question
 
-One repository for one exact Mathesis paper version. This template has no selected paper or public books. The pinned upstream examples remain in `books/` for local reference and are hidden from every publication command.
+**Authors:** Haobo Ma, Wenlin Zhang
 
-Authors can start from the [Mathesis LaTeX manuscript template](docs/layer-mathesis/MANUSCRIPT.md) for papers and short notes. Our own short notes use it as their default reference; sections and length follow the mathematical argument.
+For the open question of Clarke, Davis and Higashitani (arXiv:2612.13283v1, Remark 4.4, p. 13), we give an alternative to Schubr's bijection (9 December 2026, Theorem 1.1) between two-row preorder polytope vertices and ranked posets up to isomorphism. We match column endpoints with runs of cover choices. Tracking which permutations extend across each rank gives a joint generating function for automorphism group orders and complete cover layers. It also counts vertices by the number of steps that enlarge both rows.
 
-Start an executable Lean workspace with pinned Mathlib and trusted proof CI:
+- PDF: [frozen public file](paper.pdf)
+- License: CC-BY-4.0
+- Version: 1
+- Mathesis record: [clarke-davis-higashitani-2026-remark-44](https://mathesis-omega-research.apps.chrono-ai.fun/papers/clarke-davis-higashitani-2026-remark-44?version=1)
 
-```sh
-bash docs/layer-mathesis/mathesis harness-setup --repository OWNER/PAPER --branch main
-```
+## How to cite
 
-[Runnable harness, exact source admission and tests](docs/layer-mathesis/HARNESS.md) ·
-[Contribute a proof with your editor or AI · 提交证明](docs/layer-mathesis/CONTRIBUTE.md).
-One main theorem is optional; a paper may have multiple targets. Trureturing is
-an optional pinned profile. The included Lean demo is a non-credit engineering
-test, separate from the research registry.
+Haobo Ma, Wenlin Zhang (2026). Cover symmetries and an alternative to Schubr's bijection for Clarke, Davis and Higashitani's preorder polytope question. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/clarke-davis-higashitani-2026-remark-44?version=1
 
-The upstream books template supplies the machinery; the Mathesis layer supplies the publisher adapter and the [enforced four-zone layout](docs/layer-mathesis/LAYOUT.md).
+## Statement progress
 
-Use [the publisher pipeline](docs/layer-mathesis/PIPELINE.md) to import a public projection with `bash docs/layer-mathesis/mathesis fill`. It creates the paper record, one bilingual content skeleton and a generated paper README. Upgrade with `tbook template update`; keep preparation run records outside the repository.
+| Statement | Formalization status | Source | Verification basis |
+|---|---|---|---|
+| Theorem (s1) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/0bb033f2fd238b2fc4d70d22a7274de175dda689/D5/S3/Combinatorics/Poset/PreorderPolytope/VertexPosetBijection.lean) | No public receipt |
+| Lemma (s2) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/0bb033f2fd238b2fc4d70d22a7274de175dda689/D5/S3/Combinatorics/Poset/PreorderPolytope/VertexPosetBijection.lean) | No public receipt |
+| Corollary (s3) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/0bb033f2fd238b2fc4d70d22a7274de175dda689/D5/S3/Combinatorics/Poset/PreorderPolytope/VertexPosetBijection.lean) | No public receipt |
+| Corollary (s4) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/0bb033f2fd238b2fc4d70d22a7274de175dda689/D5/S3/Combinatorics/Poset/PreorderPolytope/VertexPosetBijection.lean) | No public receipt |
+| Corollary (s5) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/0bb033f2fd238b2fc4d70d22a7274de175dda689/D5/S3/Combinatorics/Poset/PreorderPolytope/VertexPosetBijection.lean) | No public receipt |
+
+## Prove a result from this paper
+
+For a ready paper-owned target, read its statement, mathematical value and source in `lean/targets.json`, then the exact proposition in `lean/targets/TARGET_ID/Target.lean`. In GitHub's browser editor, edit `lean/proofs/TARGET_ID/Solution.lean` and optional helpers under `lean/proofs/TARGET_ID/Modules/`, then open one target per pull request. Read the **Mathesis paper proof** check on that revision. This route needs no local Rust or Lean build, NyxID API token or shared-request registration. See [CONTRIBUTING.md](CONTRIBUTING.md) for the proof declaration, optional local setup and other contribution routes.
+
+Mathesis aggregates paper targets and existing shared requests in one task pool and leaderboard, preserving original proof evidence and existing credit eligibility. Original paper authors and proof contributors remain separate; `formalization/nodes.json` retains the projected statement evidence and attribution. If this repository has no ready paper-owned target, follow the target's linked action in the Mathesis task pool.

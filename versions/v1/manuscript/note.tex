@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Cover symmetries and an alternative to Schubr's bijection for Clarke, Davis and Higashitani's preorder polytope question},pdfauthor={Haobo Ma and Wenlin Zhang},pdfsubject={Two-row grids and ranked posets, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Cover symmetries and an alternative to Schubr's bijection for Clarke, Davis and Higashitani's preorder polytope question}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the open question of Clarke, Davis and Higashitani (arXiv:2612.13283v1, Remark 4.4, p. 13), we give an alternative to Schubr's bijection (9 December 2026, Theorem 1.1) between two-row preorder polytope vertices and ranked posets up to isomorphism. We match column endpoints with runs of cover choices. Tracking which permutations extend across each rank gives a joint generating function for automorphism group orders and complete cover layers. It also counts vertices by the number of steps that enlarge both rows.
+\end{abstract}
+
+\section{The two families}
+
+Clarke, Davis and Higashitani call this an ``open question''
+\cite[p.~2]{cdh} and write in Remark~4.4 (p.~13),
+``A direct bijection between vertices of \(Q_{\tau(n)}\) and \(\Pi_n\)
+is currently unknown.'' We give such a bijection. Their
+Theorem~4.3 counts the vertices. Nacin's and Davis's comments in
+\cite{oeis} record the two interpretations of that count.
+
+Schubr \cite[Theorem~1.1, p.~2]{sch} answers the question for \(n\ge1\).
+We use the same column words. Schubr carries an orientation bit across
+matchings \cite[Sections~4.1--4.2]{sch}. Here we group consecutive
+choices of covers into runs. The maps differ even for one column
+\cite[Example~1.2, p.~3]{second}.
+
+Write \(C_n=\{1,\ldots,n\}\) in its usual order and
+\(\tau(n)=C_n\times C_2\) in product order, with row 1 above row 2.
+An ideal contains all predecessors of each of its elements.
+We use Definition~1.1 of \cite[p.~2]{cdh}, following Athanasiadis
+and Chapoton \cite[p.~2]{ac}. Put
+\[
+ Q_{\tau(n)}=\left\{x\in\mathbb R_{\ge0}^{\tau(n)}:
+     \sum_{p\in I}x_p\le |I|\ \text{for every ideal }I\right\}.
+\]
+Let \(\Pi_n\) consist of the order-isomorphism classes of finite posets
+with a least element \(\hat0\) in which all maximal chains from \(\hat0\)
+to any fixed \(p\) have the same length (number of edges), its rank.
+There are two elements of each positive rank through \(n+1\) and none
+higher. An element of smaller rank may be maximal.
+
+\begin{theorem}\label{thm:main}
+For every integer \(n\ge0\), the vertices of the polytope of nonnegative
+real weights on the product of chains of sizes \(n\) and \(2\), with
+weight at most cardinality on every lower ideal, correspond bijectively
+to isomorphism classes of finite ranked posets with a least element,
+exactly two elements at each rank \(1,\ldots,n+1\) and none higher.
+Rank measures saturated chain length from the least element.
+\end{theorem}
+
+\newpage
+\section{Reading a vertex}
+
+We use the chain description of \cite[Proposition~3.11, p.~10]{cdh}
+with the full ideal allowed, as in \cite[Lemma~2.1]{sch}.
+Start with the empty ideal. At each step choose a cell \(p_i\) outside
+the current ideal \(I_{i-1}\) and adjoin it together with everything below
+it to obtain \(I_i\). Stop at any time, including immediately. Assign
+\(x_{p_i}=|I_i\setminus I_{i-1}|\) and zero elsewhere.
+
+\begin{lemma}
+For a finite poset with nonnegative weights bounded in sum by cardinality
+on every ideal, the vertices are exactly the vectors obtained by successive
+principal ideal additions from the empty set, placing each gain in size
+at its generator and zero elsewhere.
+\end{lemma}
+\begin{proof}
+If an ideal \(J\) contains \(p_i\), it contains the entire increment
+\(I_i\setminus I_{i-1}\). Disjointness gives feasibility. Each \(I_i\)
+is tight. Its equality, together with the preceding one, fixes the
+coordinate at \(p_i\) once the zero coordinates are fixed. These tight
+constraints thus determine a single point, a vertex.
+
+Conversely, at a vertex the tight inequalities, written with upper
+bounds, have normals spanning the space. Otherwise a small displacement
+in either direction orthogonal to them preserves all inequalities,
+contradicting extremality. The sum \(c\) of their normals therefore
+exposes the vertex, since equality in the sum forces every tight equality.
+
+List the cells with positive weights as \(q_1,\ldots,q_m\) in decreasing
+order of \(c_j'=c_{q_j}\), breaking ties arbitrarily. Put \(c'_{m+1}=0\).
+Let \(J_j\) be the ideal generated by the first \(j\) cells. Every
+feasible \(y\) satisfies
+\[
+ c\cdot y\le\sum_{j=1}^m(c'_j-c'_{j+1})\sum_{h=1}^j y_{q_h}
+ \le\sum_{j=1}^m(c'_j-c'_{j+1})|J_j|.
+\]
+The first bound drops nonpositive terms and telescopes. The second
+uses nonnegativity and the ideal inequalities. Adjoining the listed
+cells in order, skipping those already present, gives prefix sums
+\(|J_j|\) and vanishes off the list. It attains both bounds, so it
+is the exposed vertex. This also works for an empty list.
+\end{proof}
+
+An ideal has row lengths \((a,b)\) with \(a\ge b\). A step ending at
+column \(j\) has one of the following forms.
+\[
+\begin{array}{clll}
+\toprule
+ &\text{condition}&\text{new lengths}&\text{positive coordinate}\\
+\midrule
+ U&j>a &(j,b)&x_{(j,1)}=j-a\\
+ L&b<j\le a &(a,j)&x_{(j,2)}=j-b\\
+ D&j>a &(j,j)&x_{(j,2)}=(j-b)+(j-a)\\
+\bottomrule
+\end{array}
+\]
+Here \(D\) grows both rows. Between successive \(D\)'s, including
+the initial and final intervals, place all \(U\)'s before all \(L\)'s.
+Indeed an adjacent \(L,U\) can be exchanged since growing the upper row
+first preserves legality and both increments. Each exchange removes one
+inversion. This gives the canonical order of \cite[Definition~4.1]{cdh}.
+
+Here is the coordinate test of \cite[Proposition~2.6, p.~5]{sch}. At each positive
+lower coordinate in column \(j\), let \(b\) be the previous positive
+lower column, or zero for the first. Lower endpoints increase strictly,
+so the table distinguishes \(D\) by \(x_{(j,2)}>j-b\).
+All other positive lower coordinates give \(L\), and positive upper
+coordinates give \(U\). A \(D\) separates columns strictly, since both
+lengths become \(j\). Within each interval, the upper endpoints and
+then the lower endpoints occur in increasing order. Hence the
+canonical chain is unique.
+
+\newpage
+\section{Column words and covers}
+In Schubr's alphabet \cite[Definition~2.4 and Lemma~2.5]{sch},
+our \(B,U,L,X,D\) are \(0,A,B,AB,E\), respectively.
+Record one letter per column. Use \(B\) for no endpoint, \(U\) or \(L\)
+for a single endpoint of that type, \(X\) for both, and \(D\) for a
+step growing both rows. A \(D\) occupies its column alone.
+The exact condition on the word is
+\[
+ \text{each \(L\) has a later \(U\) or \(X\) before the next \(D\) or the end.}
+\]
+Indeed a lower step needs a sufficiently long upper row. Conversely,
+between separators \(D\), perform the upper steps of \(U,X\) in column
+order, then the lower steps of \(L,X\) in column order. The condition
+puts every lower endpoint within the resulting upper row, including
+an \(X\) at its last column. The next \(D\), if present, lies beyond
+both rows and starts the next interval with equal lengths. This
+reconstructs exactly the canonical chain and hence the vertex.
+
+\subsection*{Reading an unlabelled poset}
+We number the possibilities for each symmetry state
+(cf.\ \cite[Lemma~3.1]{sch}).
+
+The two elements of rank 1 cover \(\hat0\). Each further rank is specified
+by the two nonempty sets of immediate predecessors of its elements in
+the preceding rank. Indeed covers raise rank by one, by extending a
+maximal chain to the lower element. Conversely any such choices give
+a poset by reflexive transitive closure. Edges always rise by one level,
+so they are exactly the covers, and descending along them reaches
+\(\hat0\) from every element. Thus the levels give the required ranks.
+An element in the preceding rank need not be used.
+
+Label the current top pair \(0,1\). Write \(S\) if an automorphism of
+the poset built so far swaps that pair, and \(A\) otherwise. Initially
+the state is \(S\). In the table, \(0,1,*\) denote respectively
+\(\{0\},\{1\},\{0,1\}\). Each entry lists the predecessor sets in the
+order of the new labels \(0,1\).
+\[
+\begin{array}{c@{\qquad}cccccc}
+\toprule
+\text{digit} &0&1&2&3&4&5\\
+\midrule
+\text{from }S &(0,0)&(0,1)&(*,*)&(0,*)&-&-\\
+\text{from }A &(0,0)&(1,1)&(*,*)&(0,1)&(0,*)&(1,*)\\
+\text{to} &S&S&S&A&A&A\\
+\bottomrule
+\end{array}
+\]
+
+To justify the table, fix a representative of the preceding ranks.
+Any isomorphism preserves rank, so two extensions are isomorphic exactly
+when their entries agree up to permuting the new pair and applying an
+available automorphism below. In state \(A\) we therefore have the six
+unordered pairs with repetition. In state \(S\) interchanging \(0,1\)
+also identifies the two repeated singletons with each other and the
+two singleton--full pairs with each other. Equal predecessor sets allow
+the new pair to be swapped freely. Distinct sets permit a swap exactly
+for two different singletons with a swap available below. This proves
+the destination row. At each step choose the displayed representative
+and retain its new labels for the next step. By induction the digit sequence determines, and
+is determined by, the isomorphism class. There are \(n\) digits, and
+either terminal state is allowed.
+
+\newpage
+\section{Matching the encodings}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Read the digits from the left. Replace \(0,1,2\) individually by
+\(B,U,X\), respectively. Group each \(3\) with the entire run of
+\(4\)'s and \(5\)'s immediately following it. These groups exhaust
+all remaining digits since only a \(3\) can first enter \(A\).
+A lone \(3\) gives \(D\). For a nonempty run, write \(L\) for the
+\(3\) and use the following substitutions.
+\[
+\begin{array}{c@{\quad}cc}
+ &4&5\\ \midrule
+ \text{before the last digit}&B&L\\
+ \text{last digit}&U&X
+\end{array}
+\]
+Each group preserves length and satisfies the column condition.
+
+Conversely, at a group boundary read \(B,U,X,D\) singly as
+\(0,1,2,3\). On meeting \(L\), read through the first \(U\) or \(X\),
+which exists before any \(D\). The intervening letters are all \(B\)
+or \(L\), so reversing the substitutions gives a \(3\) and its run.
+Every group begins with a digit allowed from either state, and all
+digits inside a run keep state \(A\). The following group cannot
+extend that run. Thus both parsings are unique and inverse. For \(n=0\)
+the empty word pairs the empty vector with \(\hat0\) and its two covers.
+\end{proof}
+
+For \(n=1\), our zero vector gives \(B\), hence digit \(0\).
+Both new elements cover the same old element.
+Schubr's zero vector gives a matching \cite[Example~1.2]{second}.
+Thus even the number of maximal elements distinguishes these images.
+
+\begin{example}
+The digits \(3453\) specify the successive pairs of predecessor sets
+\[
+ (0,*),\quad (0,*),\quad (1,*),\quad (0,1).
+\]
+The first pair changes \(S\) to \(A\), so the second occurrence of
+\((0,*)\) has digit \(4\). The groups \(345\) and \(3\) give \(LBX\)
+and \(D\). The steps end at upper column 3,
+lower columns 1 and 3, then both rows grow to 4. The coordinate rows
+are \((0,0,3,0)\) and \((1,0,2,2)\). The last lower entry exceeds
+\(4-3\), recovering \(D\), whereas the previous one equals \(3-1\).
+\end{example}
+
+\begin{corollary}\label{mixed}
+Let \(V_n\) be the vertices of the polytope of nonnegative real weights
+on the product of chains of sizes \(n\) and \(2\) whose sum on each lower
+ideal is at most its size. For \(x\in V_n\), count in \(d(x)\) each
+column \(j\) with \(x_{(j,2)}>j-b\), where \(b\) is the last column
+before \(j\) with positive second-row weight, or zero if absent.
+For indeterminates \(t,z\),
+\[
+ \sum_{n\ge0}t^n\sum_{x\in V_n}z^{d(x)}
+   =\frac{1-2t}{1-(5+z)t+(4+2z)t^2}.
+\]
+\end{corollary}
+\begin{proof}
+The statistic counts lone \(3\)'s. A single group has series
+\((3+z)t+\sum_{k\ge1}2^kt^{k+1}=(3+z)t+2t^2/(1-2t)\).
+Groups concatenate freely, so summing all powers gives the formula.
+At \(z=1\) it recovers \cite[Theorem~4.3, pp.~12--13]{cdh}.
+\end{proof}
+
+\newpage
+\section{Counting symmetries}
+
+Schubr's map sends precisely the \(D\)'s to complete layers
+\cite[Section~4.1]{sch}. Under our map complete layers are digits \(2\).
+The following refinement explains why these statistics have the same
+distribution even though they can differ on an individual word.
+
+\begin{corollary}\label{sym}
+For \(n\ge0\) let \(P\) range up to isomorphism over finite ranked posets
+with a least element of rank zero and two elements at each positive rank
+through \(n+1\), with no higher ranks. Covers raise rank by one.
+Let \(c(P)\) count pairs of consecutive positive ranks with all four
+possible covers and let \(r(P)=\log_2|\operatorname{Aut}(P)|\).
+For indeterminates \(t,y,z\),
+\[
+ \sum_{n\ge0}t^n\sum_P y^{r(P)}z^{c(P)}
+ =\frac{y+(1-3y)t}{1-(5+yz)t+(4-z+3yz)t^2}.
+\]
+In particular, the series counting such posets with trivial automorphism
+group is \(t/(1-5t+3t^2)\).
+\end{corollary}
+
+\begin{proof}
+Automorphisms act faithfully by permutations within ranks,
+so the group is a subgroup of a product of groups of order two.
+For each extension, count the old automorphisms preserving the unordered
+pair of predecessor sets, with multiplicity. Each has one extension if
+the sets differ and two if they agree. In state \(S\) exactly half of
+the old automorphisms swap the old pair, by composing with a fixed swap.
+In state \(A\) every old automorphism fixes that pair pointwise.
+
+From \(S\), repeated singleton sets lose half the old automorphisms but
+allow a free new swap. A matching extends each old automorphism uniquely.
+A complete layer doubles the order. The singleton--full choice halves it.
+From \(A\) the three equal-set choices double the order and the three
+distinct-set choices preserve it. Thus the matrix of weights
+\(y^{\Delta r}z^{\Delta c}\), with old states indexing rows and both
+axes ordered \(S,A\), is
+\[
+ M=\begin{pmatrix}2+yz&y^{-1}\\(2+z)y&3\end{pmatrix}.
+\]
+The initial pair has two automorphisms. Summing over both terminal
+states gives \(y(1,0)(I-tM)^{-1}(1,1)^{\mathsf T}\).
+The determinant of \(I-tM\) is the displayed denominator, and the
+first row of its adjugate is \((1-3t,t/y)\).
+After cancellation the coefficients are polynomials, so setting
+\(y=0,z=1\) selects precisely the rigid posets.
+\end{proof}
+
+At \(y=1\) the series gives Corollary~\ref{mixed}. At \(y=z=1\)
+it recovers \cite[Theorem~4.3, pp.~12--13]{cdh}.
+Writing \(a_n\) for the common count, coefficient comparison gives
+Nacin's recurrence in \cite{oeis},
+\(a_0=1,\ a_1=4,\ a_n=6(a_{n-1}-a_{n-2})\) for \(n\ge2\).
+
+\newpage
+\section{The unmarked count}
+\begin{corollary}
+For \(n\ge0\), the number \(a_n\) of isomorphism classes of finite
+ranked posets with a least element and exactly two elements per positive
+rank from \(1\) to \(n+1\), with no higher ranks, satisfies
+\[
+ a_n=\sum_{j=0}^{\lfloor(n+1)/2\rfloor}3^{n-j}\binom{n+1}{2j}
+ =\sum_{j=0}^n\binom nj b_j
+ =\sum_{k=0}^n T(n,k)2^k,
+\]
+where \(b_0=1,\ b_1=3,\ b_{j+2}=4b_{j+1}-b_j\) for \(j\ge0\)
+and \(T(n,k)=\sum_{i=0}^{n-k}\binom{n+i}{k}\binom{n-k}{i}\).
+\end{corollary}
+\begin{proof}
+These are the sum of \cite[Theorem~4.3]{cdh}, the binomial transform
+and Del\'eham's weighted sum in \cite{oeis,trans}. The even terms of the binomial expansion
+give the first sum as
+\[
+ \frac{(\sqrt3)^{n-1}}2
+ \big((\sqrt3+1)^{n+1}+(\sqrt3-1)^{n+1}\big).
+\]
+Its bases \(3\pm\sqrt3\) satisfy the characteristic equation
+\(u^2-6u+6=0\), and its first values are \(1,4\).
+For the second sum, the series for \(b_j\) is
+\(F(t)=(1-t)/(1-4t+t^2)\). Summing
+\(\sum_{n\ge j}\binom nj t^n=t^j/(1-t)^{j+1}\)
+gives \(F(t/(1-t))/(1-t)=(1-2t)/(1-6t+6t^2)\).
+
+For the last sum put \(m=n-k\). Write \([u^q]\) for extraction
+of the coefficient of \(u^q\). By the binomial theorem,
+\[
+ T(m+k,k)=[u^k](1+u)^{m+k}(2+u)^m
+ =[v^k]\frac{(2-v)^m}{(1-v)^{2m+1}}.
+\]
+Indeed for any polynomial \(f\), expanding in monomials gives
+\([u^k](1+u)^kf(u)=[v^k]f(v/(1-v))/(1-v)\),
+since both sides give \(\binom ki\) for \(f(u)=u^i\).
+Summing over \(k\) with \(v=2t\) and then over \(m\) with weight
+\(t^m\) yields
+\((1-2t)^{-1}(1-t(2-2t)/(1-2t)^2)^{-1}\), as required.
+\end{proof}
+
+The first sum also clarifies a discrepancy in \cite{oeis}.
+Barry's formula dated 22 November 2003 reads
+``\(\mathrm{Sum}_{k=1..\lfloor n/2\rfloor}\ C(n,2k)3^{n-k-1}\)''
+in revision 74. It gives \(1\) at \(n=2\), where \(a_2=18\).
+
+\paragraph{Formal scope.}
+The Lean theorem
+\href{https://github.com/the-omega-institute/trureturing/blob/0bb033f2fd238b2fc4d70d22a7274de175dda689/D5/S3/Combinatorics/Poset/PreorderPolytope/VertexPosetBijection.lean}{\texttt{vertexPoset\_inverse}}
+proves both inverse identities for the maps between real extreme points
+and order-isomorphism classes in Theorem~\ref{thm:main} for every \(n\).
+The coordinate test and the three corollaries have written proofs.
+The accompanying computation checks the counts and symmetry orders
+for \(0\le n\le5\).
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cdh} O.~Clarke, R.~Davis and A.~Higashitani,
+\emph{Vertices of preorder polytopes}, 2026.
+\href{https://arxiv.org/pdf/2612.13283v1}{arXiv:2612.13283v1}.
+\bibitem{oeis} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of
+Integer Sequences}, \href{https://oeis.org/A086405}{A086405},
+comments by D.~Nacin (13 February 2012) and R.~Davis (10 December 2026).
+\bibitem{sch} S.~Schubr, \emph{A direct bijection between the vertices of a two-row preorder polytope and graded posets}, edition~1, 9 December 2026.
+\href{https://doi.org/10.5281/zenodo.25031979}{doi:10.5281/zenodo.25031979}.
+\bibitem{second} S.~Schubr, \emph{A direct bijection between the vertices of a two-row preorder polytope and graded posets},
+\href{https://research.luminaryoddities.org/preorder-polytope-two-row-vertices-graded-poset-bijection/v/2}{edition~2}, 17 December 2026.
+\bibitem{trans} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\href{https://oeis.org/A079935}{A079935} (offset 1) and
+\href{https://oeis.org/A117317}{A117317} (sum formula).
+\bibitem{ac} C.~A.~Athanasiadis and F.~Chapoton,
+\emph{Polytopes and posets associated to preorders},
+\href{https://arxiv.org/pdf/2605.26916v1}{arXiv:2605.26916v1}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
