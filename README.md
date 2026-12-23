@@ -5,13 +5,15 @@
 For the open question of Clarke, Davis and Higashitani (arXiv:2612.13283v1, Remark 4.4, p. 13), we give an alternative to Schubr's bijection (9 December 2026, Theorem 1.1) between two-row preorder polytope vertices and ranked posets up to isomorphism. We match column endpoints with runs of cover choices. Tracking which permutations extend across each rank gives a joint generating function for automorphism group orders and complete cover layers. It also counts vertices by the number of steps that enlarge both rows.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25534031](https://doi.org/10.5281/zenodo.25534031)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25534030](https://doi.org/10.5281/zenodo.25534030)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [clarke-davis-higashitani-2026-remark-44](https://mathesis-omega-research.apps.chrono-ai.fun/papers/clarke-davis-higashitani-2026-remark-44?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Cover symmetries and an alternative to Schubr's bijection for Clarke, Davis and Higashitani's preorder polytope question. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/clarke-davis-higashitani-2026-remark-44?version=1
+Haobo Ma, Wenlin Zhang (2026). Cover symmetries and an alternative to Schubr's bijection for Clarke, Davis and Higashitani's preorder polytope question. Mathesis, version 1. https://doi.org/10.5281/zenodo.25534031
 
 ## Statement progress
 
